@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b18">
+  <title>Eu &amp; meu xuxuzinho · Um pedacinho de nós 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Camada de fotos personalizadas no fundo -->
+  <div id="bgPhotoLayer" class="bg-photo-layer hidden" aria-hidden="true">
+    <div id="bgSlideA" class="bg-photo-slide active"></div>
+    <div id="bgSlideB" class="bg-photo-slide"></div>
+    <div class="bg-photo-veil"></div>
+  </div>
+
+  <!-- Enfeites de fundo: nebulosas, orbes 3D, estrelas e corações caindo -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div id="fallingHeartsLayer" class="falling-hearts-layer" aria-hidden="true"></div>
+  <div class="bg-ornaments" aria-hidden="true">
+    <span class="bg-orb orb-a"></span>
+    <span class="bg-orb orb-b"></span>
+    <span class="bg-orb orb-c"></span>
+    <span class="bg-bokeh bokeh-1">✦</span>
+    <span class="bg-bokeh bokeh-2">♡</span>
+    <span class="bg-bokeh bokeh-3">✧</span>
+    <span class="bg-bokeh bokeh-4">♥</span>
+  </div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <!-- DESAFIO DE ENTRADA -->
+  <div id="gate" class="gate">
+    <div class="gate-card tilt-card glass-reflect" data-tilt-max="6">
+      <div class="mini-heart">♥</div>
+      <p class="eyebrow">DE MIM PARA MEU XUXUZINHO · FEITO COM AMOR</p>
+      <h1>Antes de entrar…</h1>
+      <p class="gate-copy">Preparei um cantinho cheio de lembranças, carinho e surpresas para você, meu xuxuzinho. Para desbloquear, responda duas perguntinhas. 💜</p>
+      <div class="progress"><span id="progressFill"></span></div>
+      <p id="stepLabel" class="step-label">ETAPA 01 · PRIMEIRA PERGUNTA</p>
+
+      <section id="catStep">
+        <h2>Qual desses animais é o nosso?</h2>
+        <p class="muted">Olhe com atenção e escolha aquele que faz parte da nossa história. 💜</p>
+        <div class="cat-options">
+          <button class="cat-choice" data-cat="cat" aria-label="Gato">
+            <span class="cat-art" aria-hidden="true">
+              <svg viewBox="0 0 80 80" class="animal-svg">
+                <path d="M21 29 L15 13 L31 22 Q40 19 49 22 L65 13 L59 29 Q66 38 64 50 C62 62 51 67 40 67 C29 67 18 62 16 50 Q14 38 21 29 Z" class="svg-body"/>
+                <path d="M22 27 L18 17 L28 23 Z M58 27 L62 17 L52 23 Z" class="svg-ear-inner"/>
+                <path d="M28 54 Q40 64 52 54 Q55 62 40 66 Q25 62 28 54 Z" class="svg-ruff"/>
+                <circle cx="32" cy="40" r="3.2" class="svg-eye"/>
+                <circle cx="48" cy="40" r="3.2" class="svg-eye"/>
+                <circle cx="33" cy="38.8" r="1" class="svg-eye-shine"/>
+                <circle cx="49" cy="38.8" r="1" class="svg-eye-shine"/>
+                <polygon points="40,45 37,48.5 43,48.5" class="svg-nose"/>
+                <path d="M35 51 Q38 54 40 51 Q42 54 45 51" class="svg-smile"/>
+                <path d="M12 42 L24 44 M12 47 L24 47 M68 42 L56 44 M68 47 L56 47" class="svg-whisker"/>
+              </svg>
+            </span>
+            <small>Gato</small>
+          </button>
+          <button class="cat-choice" data-cat="parrot" aria-label="Papagaio">
+            <span class="cat-art" aria-hidden="true">
+              <svg viewBox="0 0 80 80" class="animal-svg">
+                <path d="M30 22 C30 14 48 14 52 24 C56 33 55 48 48 60 L42 68 L36 60 C27 49 26 32 30 22 Z" class="svg-body"/>
+                <path d="M51 27 C59 26 63 32 58 38 C54 36 51 34 50 32 Z" class="svg-beak"/>
+                <circle cx="43" cy="25" r="3" class="svg-eye"/>
+                <circle cx="44" cy="24" r="1" class="svg-eye-shine"/>
+                <path d="M33 36 Q42 41 44 54 Q34 50 33 36 Z" class="svg-wing"/>
+              </svg>
+            </span>
+            <small>Papagaio</small>
+          </button>
+          <button class="cat-choice" data-cat="dog" aria-label="Cachorro">
+            <span class="cat-art" aria-hidden="true">
+              <svg viewBox="0 0 80 80" class="animal-svg">
+                <path d="M23 26 C15 24 12 36 17 44 C18 45 20 45 21 43 C21 56 29 65 40 65 C51 65 59 56 59 43 C60 45 62 45 63 44 C68 36 65 24 57 26 C53 21 47 19 40 19 C33 19 27 21 23 26 Z" class="svg-body"/>
+                <circle cx="32" cy="39" r="3.2" class="svg-eye"/>
+                <circle cx="48" cy="39" r="3.2" class="svg-eye"/>
+                <circle cx="33" cy="37.8" r="1" class="svg-eye-shine"/>
+                <circle cx="49" cy="37.8" r="1" class="svg-eye-shine"/>
+                <ellipse cx="40" cy="46" rx="4.5" ry="3.2" class="svg-nose"/>
+                <path d="M34 52 Q40 57 46 52" class="svg-smile"/>
+              </svg>
+            </span>
+            <small>Cachorro</small>
+          </button>
+        </div>
+        <p id="catFeedback" class="feedback" aria-live="polite"></p>
+      </section>
+
+      <section id="colorStep" class="hidden">
+        <h2>E qual é a cor dele?</h2>
+        <p class="muted">Ele ainda está em preto e branco… escolha a cor certa para dar vida ao nosso peludinho. ✨</p>
+        <div class="paint-stage">
+          <div id="paintCat" class="paint-cat" aria-hidden="true">
+            <svg id="paintCatSvg" viewBox="0 0 160 140" class="paint-cat-svg">
+              <defs>
+                <radialGradient id="orangeFur" cx="45%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#f7b972"/>
+                  <stop offset="55%" stop-color="#e59348"/>
+                  <stop offset="100%" stop-color="#bf6822"/>
+                </radialGradient>
+                <linearGradient id="monoFur" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#d8d3e0"/>
+                  <stop offset="60%" stop-color="#a8a1b4"/>
+                  <stop offset="100%" stop-color="#766f82"/>
+                </linearGradient>
+                <linearGradient id="whiteFluff" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#ede6f2"/>
+                </linearGradient>
+              </defs>
+              <path d="M104 102 C134 102 146 76 130 60 C121 51 111 60 118 70 C124 78 119 91 102 91 Z" class="cat-tail-fill"/>
+              <path d="M127 62 C136 69 135 84 123 92" class="cat-tail-tip"/>
+              <ellipse cx="80" cy="96" rx="36" ry="27" class="cat-fill"/>
+              <path d="M52 84 Q64 76 80 78 Q96 76 108 84 Q112 104 98 118 Q80 124 62 118 Q48 104 52 84 Z" class="cat-white-patch"/>
+              <path d="M62 84 L67 93 L74 86 L80 95 L86 86 L93 93 L98 84" class="cat-fluff-line"/>
+              <ellipse cx="62" cy="120" rx="10" ry="6.5" class="cat-white-patch"/>
+              <ellipse cx="98" cy="120" rx="10" ry="6.5" class="cat-white-patch"/>
+              <path d="M46 44 L36 16 L63 31 Q80 26 97 31 L124 16 L114 44 Q124 57 118 72 C113 86 97 92 80 92 C63 92 47 86 42 72 Q36 57 46 44 Z" class="cat-fill"/>
+              <path d="M47 39 L41 22 L57 32 Z" class="cat-ear"/>
+              <path d="M113 39 L119 22 L103 32 Z" class="cat-ear"/>
+              <path d="M80 42 Q85 52 94 58 Q106 65 103 78 Q93 89 80 89 Q67 89 57 78 Q54 65 66 58 Q75 52 80 42 Z" class="cat-white-patch"/>
+              <path d="M72 32 L74 41 M88 32 L86 41 M49 54 L57 56 M111 54 L103 56" class="cat-stripe"/>
+              <ellipse cx="56" cy="68" rx="6" ry="3.5" class="cat-blush"/>
+              <ellipse cx="104" cy="68" rx="6" ry="3.5" class="cat-blush"/>
+              <ellipse cx="64" cy="56" rx="6" ry="6.5" class="cat-eye-ring"/>
+              <ellipse cx="96" cy="56" rx="6" ry="6.5" class="cat-eye-ring"/>
+              <circle cx="64" cy="56" r="4.3" class="cat-eye"/>
+              <circle cx="96" cy="56" r="4.3" class="cat-eye"/>
+              <circle cx="66" cy="54" r="1.8" class="cat-eye-shine"/>
+              <circle cx="98" cy="54" r="1.8" class="cat-eye-shine"/>
+              <polygon points="80,64 75.5,69 84.5,69" class="cat-nose"/>
+              <path d="M72 73 Q76 77 80 73 Q84 77 88 73" class="cat-mouth"/>
+              <path d="M27 60 L47 62 M26 67 L47 67 M133 60 L113 62 M134 67 L113 67" class="cat-whisker"/>
+            </svg>
+          </div>
+          <div id="paintSplash" class="paint-splash"></div>
+          <div id="paintParticles" class="paint-particles" aria-hidden="true"></div>
+        </div>
+        <div class="color-options">
+          <button class="color-choice" data-color="cinza"><i style="background:#9a9a9a"></i>Cinza</button>
+          <button class="color-choice" data-color="laranja"><i style="background:#e59348"></i>Laranja</button>
+          <button class="color-choice" data-color="preto"><i style="background:#25212b"></i>Preto</button>
+          <button class="color-choice" data-color="branco"><i style="background:#fff"></i>Branco</button>
+        </div>
+        <p id="colorFeedback" class="feedback" aria-live="polite"></p>
+      </section>
+      <p class="gate-foot">feito com todo amor por mim para meu xuxuzinho <span>✦</span></p>
+    </div>
+  </div>
+
+  <!-- SITE PRINCIPAL -->
+  <main id="site" class="site hidden">
+    <nav class="nav">
+      <a class="brand" href="#inicio"><span>♥</span> Eu &amp; meu xuxuzinho</a>
+      <div class="nav-links">
+        <a href="#carta-inicial" data-nav="carta-inicial"><span>💌</span> Nossa carta</a>
+        <a href="#nossa-historia" data-nav="nossa-historia"><span>⏳</span> Contador</a>
+        <a href="#memorias" data-nav="memorias"><span>📸</span> Fotos</a>
+        <a href="#momentos" data-nav="momentos"><span>✨</span> Nossos sonhos</a>
+      </div>
+      <a class="nav-heart" href="#memorias">para meu xuxuzinho ♡</a>
+    </nav>
+
+    <section id="inicio" class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-3d-wrap">
+        <div class="hero-3d-scene tilt-card" data-tilt-max="12" aria-hidden="true">
+          <div class="hero-orb">
+            <div class="orb-ring ring-1"></div>
+            <div class="orb-ring ring-2"></div>
+            <div class="orb-core">♥</div>
+          </div>
+        </div>
+        <div class="orb-reflection" aria-hidden="true">♥</div>
+      </div>
+
+      <p class="eyebrow">EU &amp; MEU XUXUZINHO · O MEU LUGAR FAVORITO É AO SEU LADO</p>
+      <h1>Desde que você chegou,<br><em>tudo tem mais cor.</em></h1>
+      <p class="hero-sub">Um cantinho na internet feito com todo carinho por mim para guardar um pouquinho de tudo que somos — e de tudo que ainda vamos viver.</p>
+      <div class="hero-actions">
+        <a class="primary-btn glass-reflect" href="#carta-inicial">Começar pela carta <span>↓</span></a>
+        <div class="quick-pills" aria-label="Atalhos rápidos">
+          <a href="#nossa-historia" class="pill-link">⏳ Nosso tempo</a>
+          <a href="#memorias" class="pill-link">📸 Álbum &amp; Fundo</a>
+          <a href="#momentos" class="pill-link">✨ Nossos sonhos</a>
+        </div>
+      </div>
+      <p class="hero-hint">Dica: comece descendo pela carta logo abaixo ou use os atalhos no topo. Você também pode colocar fotos nossas no fundo do site na seção de Fotos!</p>
+      <div class="floating-heart heart-a">♡</div>
+      <div class="floating-heart heart-b">♥</div>
+      <div class="floating-heart heart-c">✧</div>
+      <div class="scroll-note">DESLIZE PARA DESCOBRIR <span>↓</span></div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true"><span>✦</span><em>♥</em><span>✦</span></div>
+
+    <section id="carta-inicial" class="section opening-letter-section">
+      <div class="section-heading scroll-anim">
+        <p class="eyebrow">ANTES DE QUALQUER COISA · UM PEDACINHO DO MEU CORAÇÃO</p>
+        <h2>Para você,<br><em>meu xuxuzinho.</em></h2>
+        <p>Eu queria que você lesse isso logo no começo, porque cada parte deste cantinho existe por um motivo: você.</p>
+      </div>
+      <article class="letter-card opening-letter-card tilt-card glass-reflect" data-tilt-max="3">
+        <div class="wax-seal" aria-hidden="true"><span>♥</span></div>
+        <div class="letter-decoration">♡</div>
+        <p class="letter-greeting deep-text">Oiii, neném! ❤️</p>
+        <p class="letter-p">Hoje eu queria conseguir colocar em palavras tudo aquilo que sinto por você, mas parece que nenhuma frase é grande o bastante. Desde que você chegou, muita coisa mudou em mim. <span class="deep-highlight">Você transformou a minha vida, trouxe novos sentidos para os meus dias</span> e me mostrou que o amor também mora nas coisas mais simples: numa conversa boba, numa brincadeira sem sentido, numa risada que não acaba e naquele abraço que faz o mundo ficar quietinho por alguns instantes.</p>
+        <p class="letter-p">Eu amo ver você rindo. Amo nossas brincadeiras, nossas conversas, nossos momentos juntinhos e até aquelas pequenas implicâncias que acabam virando motivo para a gente sorrir. Amo o seu cabelo lindo e brilhante, o seu sorriso perfeito, o seu abraço quentinho e cada detalhe que faz você ser você. Às vezes bate uma saudade enorme; vontade de estar pertinho, te abraçar, olhar para você e lembrar o quanto é bom <span class="deep-highlight">ter meu xuxuzinho na minha vida</span>. Eu amo tudo em você e quero continuar tendo a sorte de viver esses momentos ao seu lado, até ficarmos velhinhos.</p>
+        <p class="letter-p">Eu guardo todos os nossos sonhos em uma caixinha dentro de mim. Essa caixinha é responsável por guardar os seus desejos, os seus planos e tudo aquilo que você sonha viver. Eu quero te ajudar a realizar cada um deles. Quero estar com você quando se tornar juíza, quero estar ao seu lado quando a gente tiver nosso bebezinho, quando conquistarmos nossa casa, escolhermos nossos móveis e tivermos a nossa liberdade. Quero acompanhar cada etapa, desde os pequenos passos até as maiores conquistas, e poder olhar para você com orgulho, sabendo que estive aqui torcendo por cada sonho seu.</p>
+        <p class="letter-p">Meu sonho também é chegar em casa depois de um dia cansativo e encontrar você. É ter nossa rotina, preparar alguma coisa juntos na cozinha, conversar sobre como foi o dia, assistir a alguma coisa enquanto a gente ri das nossas próprias brincadeiras e, no fim, dormir agarradinhos. Não preciso que todos os dias sejam extraordinários. <span class="deep-highlight">Quero que a nossa vida seja feita desses momentos simples</span>, porque, quando é com você, até o cotidiano ganha um significado especial.</p>
+        <p class="letter-p">Eu sei que nem sempre tudo é fácil. A gente tem nossas diferenças, nossas discussões e momentos em que talvez não consiga se entender de primeira. Mas eu não quero que um dia difícil apague tudo de bonito que existe entre nós. Quero aprender a conversar melhor, reconhecer meus erros, ouvir o que você sente e respeitar quando precisar de um tempo ou de um espaço. Não quero te pressionar quando estiver cansada ou estressada; quero que você saiba que pode respirar, cuidar de si e depois encontrar em mim alguém disposto a te acolher. Quero que a gente amadureça junto, sem deixar de lado o carinho, a leveza e a amizade que também fazem parte do nosso namoro.</p>
+        <p class="letter-p">Eu lembro com carinho dos nossos presentes, das nossas lembranças, das conversas, dos abraços e de tantos detalhes que talvez pareçam pequenos para qualquer outra pessoa. Para mim, eles são enormes porque são nossos. Cada fase que vivemos acrescentou alguma coisa à nossa história. Nem tudo saiu exatamente como imaginávamos, mas seguimos aprendendo, criando memórias e descobrindo novas maneiras de cuidar um do outro.</p>
+        <p class="letter-p">Quero estar ao seu lado quando você estiver feliz e também quando o dia não for tão bom. Quero comemorar suas vitórias, te apoiar nos momentos de insegurança, ouvir seus planos e lembrar você de que é capaz. Quero ser alguém com quem você possa dividir as alegrias, os medos, os sonhos e até o silêncio. Quero que a nossa casa seja um lugar de paz, que a nossa família seja cheia de amor e que nunca faltem motivos para a gente se abraçar e agradecer por ter construído tudo isso juntos.</p>
+        <p class="letter-p">Meu amor, você é muito especial para mim, muito importante. Eu não quero prometer uma história sem erros, porque somos duas pessoas aprendendo. <span class="deep-highlight">Quero prometer algo mais verdadeiro: continuar tentando, continuar escolhendo você</span>, cuidar do que temos e nunca tratar como comum aquilo que é tão precioso para mim. Quero continuar sendo seu namorado, o namorado do meu xuxuzinho, e construir ao seu lado uma história da qual a gente se orgulhe.</p>
+        <p class="letter-final deep-text">Se eu pudesse guardar uma certeza nessa nossa caixinha de sonhos, seria esta: eu quero viver muito mais com você. Quero nossos planos realizados, nossa casa, nosso bebezinho, nossas risadas na cozinha, nossos abraços depois de um dia longo e muitos anos de histórias para contar. Obrigado por ser você, por dividir sua vida comigo e por fazer parte da minha. Eu escolheria você de novo, hoje e em todos os amanhãs. ❤️</p>
+        <div class="letter-footer-row">
+          <button id="lovePulseBtn" class="love-pulse-btn" type="button">Enviar um abraço 💜</button>
+          <div class="signature">Com todo o meu amor, Eu. ♥</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true"><span>✦</span><em>♥</em><span>✦</span></div>
+
+    <section id="nossa-historia" class="section story-section">
+      <div class="section-heading scroll-anim">
+        <p class="eyebrow">CAPÍTULO 01 · O NOSSO TEMPO</p>
+        <h2>O tempo passa,<br><em>e eu continuo escolhendo você.</em></h2>
+        <p>Desde 03 de maio de 2025, uma história linda vem sendo escrita por nós dois.</p>
+      </div>
+      <div class="counter-card tilt-card glass-reflect mirrored-box scroll-anim" data-tilt-max="5">
+        <div class="counter-top"><span>♥</span><span>JUNTOS, DESDE</span><span>♥</span></div>
+        <p class="start-date">03 . 05 . 2025</p>
+        <div class="counter-grid">
+          <div class="counter-unit scroll-stagger"><strong id="days">—</strong><small>dias</small></div>
+          <div class="counter-unit scroll-stagger"><strong id="hours">—</strong><small>horas</small></div>
+          <div class="counter-unit scroll-stagger"><strong id="minutes">—</strong><small>minutos</small></div>
+          <div class="counter-unit scroll-stagger"><strong id="seconds">—</strong><small>segundos</small></div>
+        </div>
+        <p class="counter-note">e cada segundo ainda é um motivo para sorrir. 💜</p>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true"><span>✦</span><em>♥</em><span>✦</span></div>
+
+    <section id="memorias" class="section memories-section">
+      <div class="section-heading scroll-anim">
+        <p class="eyebrow">CAPÍTULO 02 · NOSSOS PEDACINHOS</p>
+        <h2>Pequenos momentos,<br><em>lembranças gigantes.</em></h2>
+        <p>Adicione nossas fotos abaixo. Você pode ampliar qualquer foto ou escolher algumas para aparecerem no fundo do site inteiro ✨</p>
+      </div>
+      <div class="gallery-toolbar scroll-anim">
+        <label class="upload-btn glass-reflect" for="photoInput">＋ Adicionar nossas fotos</label>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden>
+
+        <label class="bg-upload-btn" for="bgPhotoInput">🖼️ Escolher fotos pro fundo</label>
+        <input id="bgPhotoInput" type="file" accept="image/*" multiple hidden>
+
+        <button id="toggleBgPhotos" class="bg-toggle-btn hidden" type="button">✨ Fundo: Ativo</button>
+        <span id="photoCount">0 fotos adicionadas</span>
+      </div>
+      <div id="gallery" class="gallery scroll-anim">
+        <div class="empty-gallery">
+          <div>✧</div>
+          <h3>Nosso álbum começa aqui</h3>
+          <p>Toque em “Adicionar nossas fotos” ou escolha fotos para iluminar o fundo do site.</p>
+        </div>
+      </div>
+      <p class="privacy-note">Dica: cada foto adicionada também tem um botão “Fundo” para colocá-la no papel de parede animado do site enquanto a página estiver aberta.</p>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true"><span>✦</span><em>♥</em><span>✦</span></div>
+
+    <section id="momentos" class="section dreams-section">
+      <div class="section-heading scroll-anim">
+        <p class="eyebrow">CAPÍTULO 03 · O QUE AINDA VAMOS VIVER</p>
+        <h2>Tem tanta coisa linda<br><em>esperando por nós.</em></h2>
+        <p>Alguns sonhos já moram na nossa caixinha. Ainda não temos filhos, mas já sonhamos juntos com tudo que vamos construir.</p>
+      </div>
+      <div class="dream-grid">
+        <article class="dream-card tilt-card glass-reflect scroll-stagger" data-tilt-max="8">
+          <div class="dream-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M12 36h24M24 10v22M14 18h20l-4 8h-12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 14c-1.5-2-4-1.5-4 .5 0 1.8 4 4.2 4 4.2s4-2.4 4-4.2c0-2-2.5-2.5-4-.5z" fill="#c59af4"/></svg>
+          </div>
+          <h3>Suas conquistas</h3>
+          <p>Estar pertinho para ver você se tornar juíza e comemorar cada vitória que conquistar.</p>
+        </article>
+        <article class="dream-card tilt-card glass-reflect scroll-stagger" data-tilt-max="8">
+          <div class="dream-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M8 23L24 10l16 13v16a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 23c-1.7-2.2-5-1.5-5 .8 0 2.4 5 5.7 5 5.7s5-3.3 5-5.7c0-2.3-3.3-3-5-.8z" fill="#c59af4"/></svg>
+          </div>
+          <h3>Nosso cantinho</h3>
+          <p>Uma casa com a nossa cara, nossos móveis, nossa rotina e a liberdade de construir a vida que sonhamos.</p>
+        </article>
+        <article class="dream-card tilt-card glass-reflect scroll-stagger" data-tilt-max="8">
+          <div class="dream-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="17" cy="18" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="31" cy="18" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 36c0-5 4-8 8-8M39 36c0-5-4-8-8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 27c-2-2.6-6-1.8-6 1 0 3 6 7 6 7s6-4 6-7c0-2.8-4-3.6-6-1z" fill="#c59af4"/></svg>
+          </div>
+          <h3>Nosso futuro juntos</h3>
+          <p>O sonho de um dia ter nosso bebezinho, muito carinho, cuidado e uma família cheia de amor.</p>
+        </article>
+        <article class="dream-card tilt-card glass-reflect scroll-stagger" data-tilt-max="8">
+          <div class="dream-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M31 14a11 11 0 1 0 7 15 9 9 0 0 1-7-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18 33c-1.3-1.7-3.8-1.2-3.8.6 0 1.9 3.8 4.4 3.8 4.4s3.8-2.5 3.8-4.4c0-1.8-2.5-2.3-3.8-.6z" fill="#c59af4"/></svg>
+          </div>
+          <h3>Coisas simples</h3>
+          <p>Cozinhar juntos, rir assistindo alguma coisa e terminar o dia agarradinhos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-section scroll-anim">
+      <div class="quote-mark">“</div>
+      <p class="deep-text-dark">Eu não sonho com uma vida sem dificuldades.<br>Eu sonho com uma vida em que a gente enfrente tudo de mãos dadas e <em>continue encontrando motivos para sorrir.</em></p>
+      <span>— Eu para meu xuxuzinho · todos os nossos amanhãs</span>
+    </section>
+
+    <footer>
+      <div class="footer-heart">♥</div>
+      <p>Se chegou até aqui, espero que tenha sentido um pouquinho de todo o amor que coloquei em cada detalhe.</p>
+      <span>Eu &amp; meu xuxuzinho · 03.05.2025 · nossa história continua…</span>
+    </footer>
+
+    <button class="back-top" id="backTop" aria-label="Voltar ao início">↑</button>
+    <div class="mobile-explore">
+      <button id="exploreToggle" aria-expanded="false">☰ Explorar</button>
+      <div id="exploreMenu" class="explore-menu">
+        <a href="#carta-inicial">💌 Nossa carta</a>
+        <a href="#nossa-historia">⏳ Contador</a>
+        <a href="#memorias">📸 Fotos &amp; Fundo</a>
+        <a href="#momentos">✨ Nossos sonhos</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Fechar foto">×</button>
+    <img id="lightboxImg" src="" alt="Foto ampliada do casal">
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
